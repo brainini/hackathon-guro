@@ -43,5 +43,6 @@ src/
 ## 참고
 
 - 스키마를 바꾼 뒤에는 `npm run db:migrate` → `npm run db:generate` 순서로 실행하세요 (Prisma 7은 migrate 시 Client를 자동 생성하지 않습니다).
-- `next.config.ts`에 **Cache Components**가 켜져 있습니다. DB 조회처럼 요청마다 달라지는 데이터는 `await connection()` 후 조회하고, 해당 컴포넌트를 `<Suspense>`로 감싸세요 (`src/app/page.tsx` 참고).
+- `next.config.ts`에 **Cache Components**가 켜져 있습니다. DB 조회처럼 요청마다 달라지는 데이터는 `await connection()` 후 조회하고, 해당 컴포넌트를 `<Suspense>`로 감싸세요.
+- 현재는 DB 미연결 상태입니다. 배포(Vercel)에서 DB를 쓰려면 SQLite 대신 호스팅 DB(Postgres, Turso 등)로 바꾸고 Vercel 환경변수에 `DATABASE_URL`을 등록하세요.
 - PostgreSQL로 바꾸려면 `schema.prisma`의 `provider`를 `postgresql`로, 어댑터를 `@prisma/adapter-pg`로 교체하면 됩니다.
